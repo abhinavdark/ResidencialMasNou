@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-crimson: #A12236;
+  --color-crimson-hover: #841A1A;
+  --color-crimson-soft: #F7ECEE;
+  --color-brass: #B89B6A;
+  --color-ink: #1E2226;
+  --color-slate-brand: #61656A;
+  --color-muted: #52575C;
+  --color-chalk: #FAFAF8;
+  --color-stone: #F1F2F4;
+  --color-stone-200: #E3E5E8;
+  --color-hairline: #D8DADC;
+  --color-pine-ink: #1B242B;
+
+  --font-serif: var(--font-prata), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --bg-page: #FAFAF8;
+  --bg-surface: #FFFFFF;
+  --bg-stone: #F1F2F4;
+  --bg-dark: #1B242B;
+  --text-primary: #1E2226;
+  --text-secondary: #52575C;
+  --brand-crimson: #A12236;
+  --brand-crimson-hover: #841A1A;
+  --brand-brass: #B89B6A;
+  --brand-slate: #61656A;
+  --border-hairline: #D8DADC;
+  --m-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --m-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+  letter-spacing: -0.02em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-crimson);
+  outline-offset: 2px;
+}
+
+/* 1. HERO ENTRANCE (once on load; picture never hidden) */
+@keyframes hero-settle {
+  0% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.hero-media-settle {
+  animation: hero-settle 1.15s var(--m-ease-enter) forwards;
+  will-change: transform;
+}
+
+@keyframes mask-rise {
+  0% {
+    transform: translateY(105%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.hero-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.hero-mask > span {
+  display: inline-block;
+  animation: mask-rise 0.72s var(--m-ease-enter) both;
+}
+
+.hero-mask-d1 > span {
+  animation-delay: 0.08s;
+}
+
+.hero-mask-d2 > span {
+  animation-delay: 0.16s;
+}
+
+@keyframes hero-fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-sub-1 {
+  animation: hero-fade-up 0.52s var(--m-ease-enter) 0.24s both;
+}
+
+.hero-sub-2 {
+  animation: hero-fade-up 0.52s var(--m-ease-enter) 0.32s both;
+}
+
+/* 2. HOVER & PRESS MICRO-INTERACTION LAYER */
+.img-frame {
+  overflow: hidden;
+  background-color: #E7E8EA;
+}
+
+.img-frame img {
+  transition: transform 0.4s var(--m-ease);
+}
+
+.btn-luxury {
+  transition:
+    transform 0.12s var(--m-ease),
+    background-color 0.15s var(--m-ease),
+    border-color 0.15s var(--m-ease),
+    color 0.15s var(--m-ease);
+}
+
+.btn-luxury:active {
+  transform: translateY(1px) scale(0.985);
+  transition-duration: 0.09s;
+}
+
+.card-luxury {
+  transition:
+    transform 0.18s var(--m-ease),
+    border-color 0.18s var(--m-ease),
+    box-shadow 0.18s var(--m-ease);
+}
+
+.link-draw {
+  position: relative;
+}
+
+.link-draw::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.18s var(--m-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-luxury:hover {
+    transform: translateY(-1px);
+  }
+  .btn-luxury:active {
+    transform: translateY(1px) scale(0.985);
+  }
+  .card-luxury:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 44px -16px rgba(27, 36, 43, 0.12);
+  }
+  .group:hover .img-frame img,
+  .img-frame:hover img {
+    transform: scale(1.03);
+    transition: transform 0.6s var(--m-ease);
+  }
+  .link-draw:hover::after,
+  .link-draw:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+}
+
+.editorial-plate {
+  box-shadow: 0 24px 60px -15px rgba(27, 36, 43, 0.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
