@@ -31,26 +31,53 @@ export async function generateMetadata({
   };
 }
 
-const STAT_LABELS: Record<string, { a: string; b: string; c: string }> = {
+const FORMA_HERO_WORDS: Record<
+  string,
+  {
+    line1: string;
+    line2: string;
+    line3: string;
+    pillars: string[];
+    statA: string;
+    statB: string;
+    plateTag: string;
+  }
+> = {
   es: {
-    a: "Fundación en Platja d'Aro",
-    b: "Urbanización Mas Nou",
-    c: "Operaciones en Mas Nou",
+    line1: "HOGARES",
+    line2: "MOLDEADOS",
+    line3: "POR EL MAR.",
+    pillars: ["LUZ", "ESPACIO", "MAR", "PINAR", "LEGADO"],
+    statA: "RESIDENCIAS",
+    statB: "AÑOS EN MAS NOU",
+    plateTag: "VIVIR EN LA COSTA BRAVA",
   },
   en: {
-    a: "Founded in Platja d'Aro",
-    b: "Mas Nou private estate",
-    c: "Transactions in Mas Nou",
+    line1: "HOMES",
+    line2: "SHAPED",
+    line3: "BY LIGHT.",
+    pillars: ["LIGHT", "SPACE", "COAST", "PINE", "HERITAGE"],
+    statA: "RESIDENCES",
+    statB: "YEARS IN MAS NOU",
+    plateTag: "ELEVATED COASTAL LIVING",
   },
   ca: {
-    a: "Fundació a Platja d'Aro",
-    b: "Urbanització Mas Nou",
-    c: "Operacions a Mas Nou",
+    line1: "LLARS",
+    line2: "EMMOTLLADES",
+    line3: "PER LA LLUM.",
+    pillars: ["LLUM", "ESPAI", "MAR", "PINEDA", "LLEGAT"],
+    statA: "RESIDÈNCIES",
+    statB: "ANYS A MAS NOU",
+    plateTag: "VIURE A LA COSTA BRAVA",
   },
   fr: {
-    a: "Fondée à Platja d'Aro",
-    b: "Domaine privé Mas Nou",
-    c: "Transactions à Mas Nou",
+    line1: "DEMEURES",
+    line2: "FAÇONNÉES",
+    line3: "PAR LA MER.",
+    pillars: ["LUMIÈRE", "ESPACE", "MER", "PINÈDE", "HÉRITAGE"],
+    statA: "RÉSIDENCES",
+    statB: "ANS À MAS NOU",
+    plateTag: "ART DE VIVRE MÉDITERRANÉEN",
   },
 };
 
@@ -84,87 +111,165 @@ export default async function HomePage({
     .filter((p) => p.id !== leadProperty?.id)
     .slice(0, 5);
   const milestones = dict.about.milestones;
-  const stats = STAT_LABELS[locale] ?? STAT_LABELS.en;
+  const heroCopy = FORMA_HERO_WORDS[locale] ?? FORMA_HERO_WORDS.en;
   const statementText = HERITAGE_STATEMENTS[locale] ?? HERITAGE_STATEMENTS.en;
+  const totalResidences = 86;
 
   return (
     <>
-      {/* 1. FULL-BLEED CINEMATIC ARCHITECTURAL HERO */}
-      <section className="relative min-h-[82vh] lg:min-h-[86vh] flex flex-col justify-end bg-[#141A1F] text-white overflow-hidden">
-        <div className="absolute inset-0">
-          <Image
-            src="/images/hero-villa-corintia.webp"
-            alt={dict.home.heroPlateCaption}
-            fill
-            priority
-            fetchPriority="high"
-            quality={66}
-            sizes="100vw"
-            className="object-cover hero-media-settle"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#12171B]/90 via-[#12171B]/45 to-[#12171B]/25"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#12171B]/75 via-[#12171B]/25 to-transparent"
-          />
-        </div>
-
-        <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10 pt-24 pb-10 sm:pb-12 lg:pb-14 space-y-8 lg:space-y-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-            <div className="lg:col-span-8 space-y-6">
-              <div className="hero-sub-1 flex items-center gap-3">
-                <span aria-hidden="true" className="w-8 h-[1px] bg-[#D4B47C]" />
-                <p className="text-xs font-medium text-[#E8D5B0] tracking-[0.14em] uppercase">
+      {/* 1. FORMA-INSPIRED ARCHITECTURAL MAGAZINE HERO SPREAD */}
+      <section className="border-b border-[#D8DADC] bg-[#FAFAF8]">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 pt-6 sm:pt-10 pb-10 lg:pb-12 space-y-6 lg:space-y-8">
+          {/* Top Editorial Row: 4-col Monumental Headline + 8-col Architectural Canvas */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+            <div className="lg:col-span-5 flex flex-col justify-between gap-6 py-2">
+              <div className="space-y-5">
+                <p className="hero-sub-1 text-[11px] font-medium uppercase tracking-[0.16em] text-[#52575C]">
                   Platja d&apos;Aro · Costa Brava · {SITE_INFO.foundedYear}
+                </p>
+
+                <h1 className="font-editorial text-[44px] sm:text-[58px] lg:text-[64px] xl:text-[72px] leading-[0.95] tracking-[-0.03em] text-[#1E2226]">
+                  <span className="hero-mask block">
+                    <span>{heroCopy.line1}</span>
+                  </span>
+                  <span className="hero-mask hero-mask-d1 block">
+                    <span>{heroCopy.line2}</span>
+                  </span>
+                  <span className="hero-mask hero-mask-d2 block">
+                    <span>{heroCopy.line3}</span>
+                  </span>
+                </h1>
+
+                <p className="hero-sub-1 text-xs sm:text-[13px] uppercase tracking-[0.12em] leading-relaxed text-[#52575C] max-w-sm">
+                  {dict.home.heroLead}
                 </p>
               </div>
 
-              <h1 className="font-editorial text-4xl sm:text-5xl lg:text-[62px] xl:text-[68px] leading-[1.06] text-white max-w-4xl">
-                <span className="hero-mask">
-                  <span>{dict.home.heroHeadline}</span>
-                </span>
-              </h1>
-
-              <p className="hero-sub-1 text-base sm:text-[17px] leading-relaxed text-white/85 max-w-xl">
-                {dict.home.heroLead}
-              </p>
-
-              <div className="hero-sub-2 flex flex-wrap items-center gap-3.5 pt-1">
+              <div className="hero-sub-2 flex flex-wrap items-center gap-3 pt-2">
                 <Link
                   href={`/${locale}/properties?status=sale`}
-                  className="btn-luxury inline-flex items-center justify-center bg-[#A12236] hover:bg-[#841A1A] text-white text-sm font-medium px-7 py-3.5 rounded-[2px]"
+                  className="btn-luxury inline-flex items-center gap-2.5 bg-[#A12236] hover:bg-[#841A1A] text-white text-xs font-medium uppercase tracking-[0.14em] px-7 py-3.5 rounded-full"
                 >
-                  {dict.home.heroCtaPrimary}
+                  <span>{dict.home.heroCtaPrimary}</span>
+                  <span aria-hidden="true">→</span>
                 </Link>
                 <Link
                   href={`/${locale}/contact`}
-                  className="btn-luxury inline-flex items-center justify-center border border-white/55 bg-white/10 hover:bg-white hover:text-[#1E2226] backdrop-blur-sm text-white text-sm font-medium px-7 py-3.5 rounded-[2px]"
+                  className="btn-luxury inline-flex items-center justify-center border border-[#1E2226]/30 hover:border-[#1E2226] hover:bg-[#1E2226] hover:text-white text-[#1E2226] text-xs font-medium uppercase tracking-[0.12em] px-6 py-3.5 rounded-full"
                 >
                   {dict.home.heroCtaSecondary}
                 </Link>
               </div>
             </div>
 
-            <div className="lg:col-span-4 lg:flex lg:justify-end hero-sub-2">
+            {/* 7-col Large Hero Architectural Photograph */}
+            <div className="lg:col-span-7">
               <Link
                 href={`/${locale}/properties/villa-con-terreno-en-venta-villa-corintia`}
-                className="card-luxury inline-flex flex-col gap-1 bg-[#141A1F]/75 hover:bg-[#141A1F]/95 backdrop-blur-md border border-white/20 px-4 py-3 rounded-[2px]"
+                className="group block relative aspect-[16/10] lg:aspect-auto lg:h-full min-h-[280px] sm:min-h-[380px] w-full img-frame rounded-[2px]"
               >
-                <span className="text-[11px] uppercase tracking-[0.12em] text-[#D4B47C]">
-                  {dict.specs.featuredLabel}
-                </span>
-                <span className="text-sm font-medium text-white">
-                  {dict.home.heroPlateCaption}
-                </span>
-                <span className="text-xs text-white/80">2.200.000 €</span>
+                <Image
+                  src="/images/hero-villa-corintia.webp"
+                  alt={dict.home.heroPlateCaption}
+                  fill
+                  priority
+                  fetchPriority="high"
+                  quality={72}
+                  sizes="(min-width: 1024px) 58vw, 94vw"
+                  className="object-cover hero-media-settle"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-[#141A1F]/55 via-transparent to-[#141A1F]/15"
+                />
+                <div className="absolute top-4 right-4 text-right text-[10px] uppercase tracking-[0.16em] text-white/90 leading-relaxed hidden sm:block">
+                  <p>Urbanización</p>
+                  <p>Mas Nou</p>
+                  <p>Costa Brava</p>
+                </div>
+                <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-4 text-white">
+                  <span className="text-[11px] uppercase tracking-[0.14em] text-white/95">
+                    {dict.home.heroPlateCaption}
+                  </span>
+                  <span className="text-[11px] font-semibold tracking-[0.08em] bg-white/95 text-[#1E2226] px-3 py-1 rounded-full shrink-0">
+                    2.200.000 €
+                  </span>
+                </div>
               </Link>
             </div>
           </div>
 
-          <div className="hero-sub-2 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.45)] rounded-[2px]">
+          {/* Bottom Editorial Row: Landscape Plate + Monumental Numbers + Portrait Detail + Pillar Index */}
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch pt-2">
+            {/* 5-col Secondary Architectural Plate */}
+            <div className="md:col-span-5">
+              <Link
+                href={`/${locale}/properties/masia-autosuficiente-en-venta-costa-brava-can-merla`}
+                className="group block relative aspect-[16/9] md:aspect-auto md:h-full min-h-[200px] w-full img-frame rounded-[2px]"
+              >
+                <Image
+                  src="/images/feat-can-merla.webp"
+                  alt="Can Merla"
+                  fill
+                  quality={70}
+                  sizes="(min-width: 1024px) 40vw, 94vw"
+                  className="object-cover"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-r from-[#141A1F]/55 via-transparent to-transparent"
+                />
+                <span className="absolute top-4 left-4 text-[10px] uppercase tracking-[0.16em] text-white/90 leading-relaxed max-w-[140px]">
+                  {heroCopy.plateTag}
+                </span>
+              </Link>
+            </div>
+
+            {/* 4-col Monumental Numerals */}
+            <div className="md:col-span-4 grid grid-cols-2 border-y md:border-y-0 border-[#D8DADC] py-4 md:py-0">
+              <div className="flex flex-col justify-center items-center text-center px-3 border-r border-[#D8DADC]">
+                <span className="font-editorial text-5xl lg:text-[68px] leading-none text-[#1E2226] tabular-nums">
+                  {totalResidences}
+                </span>
+                <span className="mt-2.5 text-[10px] uppercase tracking-[0.16em] text-[#52575C]">
+                  {heroCopy.statA}
+                </span>
+              </div>
+              <div className="flex flex-col justify-center items-center text-center px-3">
+                <span className="font-editorial text-5xl lg:text-[68px] leading-none text-[#A12236] tabular-nums">
+                  60+
+                </span>
+                <span className="mt-2.5 text-[10px] uppercase tracking-[0.16em] text-[#52575C]">
+                  {heroCopy.statB}
+                </span>
+              </div>
+            </div>
+
+            {/* 3-col Portrait Crop + Vertical Pillars */}
+            <div className="md:col-span-3 grid grid-cols-12 gap-4 items-center">
+              <Link
+                href={`/${locale}/properties/villa-con-vistas-al-mar-y-montana-villa-methoni`}
+                className="col-span-7 group relative aspect-[3/4] w-full img-frame rounded-[2px]"
+              >
+                <Image
+                  src="/images/feat-villa-methoni.webp"
+                  alt="Villa Methoni"
+                  fill
+                  quality={70}
+                  sizes="(min-width: 1024px) 16vw, 45vw"
+                  className="object-cover"
+                />
+              </Link>
+              <ul className="col-span-5 space-y-1.5 text-[10px] font-medium uppercase tracking-[0.16em] text-[#52575C]">
+                {heroCopy.pillars.map((word) => (
+                  <li key={word}>{word}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {/* Grounded Editorial Search Strip */}
+          <div className="pt-2">
             <HomeSearchBar
               locale={locale}
               dict={dict}
@@ -174,39 +279,13 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* 2. HERITAGE METRIC BAND */}
-      <section className="border-b border-[#D8DADC] bg-white">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 py-8 sm:py-10">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 divide-y sm:divide-y-0 sm:divide-x divide-[#E3E5E8]">
-            <div className="flex items-baseline gap-4 pt-2 sm:pt-0">
-              <span className="font-editorial text-3xl sm:text-4xl text-[#A12236]">
-                1965
-              </span>
-              <span className="text-xs sm:text-sm text-[#52575C]">{stats.a}</span>
-            </div>
-            <div className="flex items-baseline gap-4 pt-4 sm:pt-0 sm:pl-8">
-              <span className="font-editorial text-3xl sm:text-4xl text-[#1E2226]">
-                600 ha
-              </span>
-              <span className="text-xs sm:text-sm text-[#52575C]">{stats.b}</span>
-            </div>
-            <div className="flex items-baseline gap-4 pt-4 sm:pt-0 sm:pl-8">
-              <span className="font-editorial text-3xl sm:text-4xl text-[#1E2226]">
-                2 / 3
-              </span>
-              <span className="text-xs sm:text-sm text-[#52575C]">{stats.c}</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. FEATURED PROPERTIES (EDITORIAL FOLIO) */}
+      {/* 2. FEATURED PROPERTIES (EDITORIAL FOLIO) */}
       <section className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 py-16 sm:py-20 lg:py-24">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[#D8DADC]">
           <div className="space-y-3 max-w-xl">
             <div className="flex items-center gap-2.5">
               <span aria-hidden="true" className="w-6 h-[1px] bg-[#A12236]" />
-              <span className="text-xs font-medium text-[#A12236] tracking-[0.1em] uppercase">
+              <span className="text-xs font-medium text-[#A12236] tracking-[0.12em] uppercase">
                 {dict.specs.featuredLabel}
               </span>
             </div>
@@ -219,7 +298,7 @@ export default async function HomePage({
           </div>
           <Link
             href={`/${locale}/properties?status=sale`}
-            className="btn-luxury inline-flex items-center justify-center self-start md:self-auto border border-[#1E2226] text-[#1E2226] hover:bg-[#1E2226] hover:text-white text-sm font-medium px-6 py-3 rounded-[2px] shrink-0"
+            className="btn-luxury inline-flex items-center justify-center self-start md:self-auto border border-[#1E2226] text-[#1E2226] hover:bg-[#1E2226] hover:text-white text-xs uppercase tracking-[0.12em] font-medium px-6 py-3 rounded-full shrink-0"
           >
             {dict.home.featuredViewAll}
           </Link>
@@ -241,7 +320,7 @@ export default async function HomePage({
                   sizes="(min-width: 1024px) 56vw, 94vw"
                   className="object-cover"
                 />
-                <span className="absolute top-4 left-4 px-3 py-1 bg-[#A12236] text-white text-xs font-medium rounded-[2px]">
+                <span className="absolute top-4 left-4 px-3 py-1 bg-[#A12236] text-white text-xs font-medium rounded-full">
                   {dict.specs.featuredLabel}
                 </span>
               </Link>
@@ -308,7 +387,7 @@ export default async function HomePage({
                 <div>
                   <Link
                     href={`/${locale}/properties/${leadProperty.slug}`}
-                    className="btn-luxury inline-flex items-center justify-center bg-[#1E2226] hover:bg-[#A12236] text-white text-sm font-medium px-6 py-3.5 rounded-[2px]"
+                    className="btn-luxury inline-flex items-center justify-center bg-[#1E2226] hover:bg-[#A12236] text-white text-xs uppercase tracking-[0.12em] font-medium px-6 py-3.5 rounded-full"
                   >
                     {dict.home.viewResidence}
                   </Link>
@@ -353,7 +432,7 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* 4. MOMENT 1: THE COSTA BRAVA (STICKY PHOTO CHAPTERS) */}
+      {/* 3. MOMENT 1: THE COSTA BRAVA (STICKY PHOTO CHAPTERS) */}
       <section className="bg-[#F1F2F4] border-y border-[#D8DADC] py-16 sm:py-20 lg:py-24">
         <PhotoChapters
           locale={locale}
@@ -362,7 +441,7 @@ export default async function HomePage({
         />
       </section>
 
-      {/* 5. PROPERTY COLLECTIONS */}
+      {/* 4. PROPERTY COLLECTIONS */}
       <section className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 py-16 sm:py-20 lg:py-24">
         <CollectionsIndex
           locale={locale}
@@ -371,14 +450,14 @@ export default async function HomePage({
         />
       </section>
 
-      {/* 6. HOLIDAY RENTALS */}
+      {/* 5. HOLIDAY RENTALS */}
       <section className="bg-white border-y border-[#D8DADC] py-16 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[#D8DADC]">
             <div className="space-y-3 max-w-xl">
               <div className="flex items-center gap-2.5">
                 <span aria-hidden="true" className="w-6 h-[1px] bg-[#A12236]" />
-                <span className="text-xs font-medium text-[#A12236] tracking-[0.1em] uppercase">
+                <span className="text-xs font-medium text-[#A12236] tracking-[0.12em] uppercase">
                   Mas Nou · S&apos;Agaró
                 </span>
               </div>
@@ -391,7 +470,7 @@ export default async function HomePage({
             </div>
             <Link
               href={`/${locale}/rentals`}
-              className="btn-luxury inline-flex items-center justify-center self-start md:self-auto bg-[#A12236] hover:bg-[#841A1A] text-white text-sm font-medium px-6 py-3 rounded-[2px] shrink-0"
+              className="btn-luxury inline-flex items-center justify-center self-start md:self-auto bg-[#A12236] hover:bg-[#841A1A] text-white text-xs uppercase tracking-[0.12em] font-medium px-6 py-3 rounded-full shrink-0"
             >
               {dict.home.rentalsExplore}
             </Link>
@@ -411,7 +490,7 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* 7. MOMENT 2: EDITORIAL STATEMENT (WORD-HIGHLIGHT) */}
+      {/* 6. MOMENT 2: EDITORIAL STATEMENT (WORD-HIGHLIGHT) */}
       <section className="bg-[#FAFAF8] py-20 sm:py-28">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 text-center space-y-6">
           <div className="inline-flex items-center gap-3">
@@ -425,7 +504,7 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* 8. MORE THAN 60 YEARS OF HERITAGE */}
+      {/* 7. MORE THAN 60 YEARS OF HERITAGE */}
       <section className="bg-[#1B242B] text-white py-16 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
@@ -445,7 +524,7 @@ export default async function HomePage({
               <div className="pt-2">
                 <Link
                   href={`/${locale}/about`}
-                  className="btn-luxury inline-flex items-center justify-center bg-white text-[#1E2226] hover:bg-[#A12236] hover:text-white text-sm font-medium px-6 py-3.5 rounded-[2px]"
+                  className="btn-luxury inline-flex items-center justify-center bg-white text-[#1E2226] hover:bg-[#A12236] hover:text-white text-xs uppercase tracking-[0.12em] font-medium px-6 py-3.5 rounded-full"
                 >
                   {dict.home.heritageCta}
                 </Link>
@@ -480,14 +559,14 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* 9. BEYOND REAL ESTATE (PRIVATE SERVICES) */}
+      {/* 8. BEYOND REAL ESTATE (PRIVATE SERVICES) */}
       <section className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 py-16 sm:py-20 lg:py-24">
         <div className="editorial-plate">
           <ServicesShowcase locale={locale} dict={dict} />
         </div>
       </section>
 
-      {/* 10. SELLING A PROPERTY */}
+      {/* 9. SELLING A PROPERTY */}
       <section className="bg-[#F1F2F4] border-y border-[#D8DADC] py-16 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-6">
@@ -513,7 +592,7 @@ export default async function HomePage({
             <div className="pt-2">
               <Link
                 href={`/${locale}/sell`}
-                className="btn-luxury inline-flex items-center justify-center bg-[#1E2226] hover:bg-[#A12236] text-white text-sm font-medium px-6 py-3.5 rounded-[2px]"
+                className="btn-luxury inline-flex items-center justify-center bg-[#1E2226] hover:bg-[#A12236] text-white text-xs uppercase tracking-[0.12em] font-medium px-6 py-3.5 rounded-full"
               >
                 {dict.home.sellCta}
               </Link>
@@ -522,7 +601,7 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* 11. FINAL CONTACT SECTION */}
+      {/* 10. FINAL CONTACT SECTION */}
       <section className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 py-16 sm:py-20 lg:py-24">
         <div className="bg-white border border-[#D8DADC] rounded-[2px] editorial-plate grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
           <div className="lg:col-span-7 p-8 sm:p-10 lg:p-14 flex flex-col justify-between gap-8">
@@ -570,7 +649,7 @@ export default async function HomePage({
             <div className="flex flex-wrap gap-3">
               <Link
                 href={`/${locale}/contact`}
-                className="btn-luxury inline-flex items-center justify-center bg-[#A12236] hover:bg-[#841A1A] text-white text-sm font-medium px-6 py-3.5 rounded-[2px]"
+                className="btn-luxury inline-flex items-center justify-center bg-[#A12236] hover:bg-[#841A1A] text-white text-xs uppercase tracking-[0.12em] font-medium px-6 py-3.5 rounded-full"
               >
                 {dict.home.contactCta}
               </Link>
@@ -578,7 +657,7 @@ export default async function HomePage({
                 href={SITE_INFO.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-luxury inline-flex items-center justify-center border border-[#D8DADC] hover:border-[#1E2226] text-[#1E2226] text-sm font-medium px-6 py-3.5 rounded-[2px]"
+                className="btn-luxury inline-flex items-center justify-center border border-[#D8DADC] hover:border-[#1E2226] text-[#1E2226] text-xs uppercase tracking-[0.12em] font-medium px-6 py-3.5 rounded-full"
               >
                 WhatsApp
               </a>

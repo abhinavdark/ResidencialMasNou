@@ -82,27 +82,21 @@ export function Header({ locale, dict }: HeaderProps) {
           </span>
         </Link>
 
-        {/* Desktop navigation */}
-        <nav className="hidden lg:flex items-center gap-7" aria-label="Main navigation">
+        {/* Desktop navigation — architectural pill-outline links */}
+        <nav className="hidden lg:flex items-center gap-2" aria-label="Main navigation">
           {navLinks.map((item) => {
             const active = isActive(item.match);
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`link-draw relative py-2 text-[14px] font-medium transition-colors ${
+                className={`btn-luxury px-4 py-1.5 rounded-full text-[11px] font-medium uppercase tracking-[0.12em] border transition-colors ${
                   active
-                    ? "text-[#A12236]"
-                    : "text-[#1E2226] hover:text-[#A12236]"
+                    ? "bg-[#1E2226] text-white border-[#1E2226]"
+                    : "bg-transparent text-[#1E2226] border-[#D8DADC] hover:border-[#1E2226] hover:bg-[#1E2226] hover:text-white"
                 }`}
               >
                 {item.label}
-                {active ? (
-                  <span
-                    aria-hidden="true"
-                    className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#A12236]"
-                  />
-                ) : null}
               </Link>
             );
           })}
@@ -115,7 +109,7 @@ export function Header({ locale, dict }: HeaderProps) {
           </Suspense>
           <Link
             href={`/${locale}/contact`}
-            className="btn-luxury inline-flex items-center justify-center bg-[#A12236] hover:bg-[#841A1A] text-white text-[13px] font-medium px-4 py-2.5 rounded-[2px]"
+            className="btn-luxury inline-flex items-center justify-center bg-[#A12236] hover:bg-[#841A1A] text-white text-[11px] font-medium uppercase tracking-[0.12em] px-5 py-2 rounded-full"
           >
             {dict.nav.privateDesk}
           </Link>
